@@ -6,24 +6,29 @@
 %   2) cp outputs/*.png report/figs/            (các hình kết quả; tên file xem các lệnh \figopt bên dưới)
 %   3) tìm "TODO" (chữ đỏ trong PDF) và xử lý hết; sửa các mục KIỂM TRA trong refs.bib
 % =============================================================================
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 
 \usepackage{fontspec}
-\setmainfont{Latin Modern Roman}   % có đủ dấu tiếng Việt; có thể đổi sang Times New Roman nếu máy có
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{setspace}\onehalfspacing
+\setmainfont{Latin Modern Roman} 
+\usepackage[left=2.25cm,right=2.05cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{setspace}\setstretch{1.15}
 \usepackage{microtype}
 \usepackage{amsmath}
 \usepackage{booktabs,multirow,tabularx}
 \usepackage{graphicx}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
 \usepackage{enumitem}
 \usepackage{caption}
 \usepackage{listings}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 
-% Tên mục tiếng Việt (không dùng babel-vietnamese để biên dịch được ở mọi nơi)
+\setlength{\headheight}{16pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small PROJECT 1}\fancyhead[R]{\small Phát hiện review giả}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small PROJECT 1}\fancyhead[R]{\small Phát hiện review giả}\fancyfoot[C]{\thepage}}
 \renewcommand{\abstractname}{Tóm tắt}
 \renewcommand{\contentsname}{Mục lục}
 \renewcommand{\figurename}{Hình}
@@ -32,7 +37,7 @@
 \renewcommand{\appendixname}{Phụ lục}
 
 \newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
-\newcommand{\figopt}[4]{% tệp, chiều rộng, chú thích, nhãn
+\newcommand{\figopt}[4]{
   \begin{figure}[htbp]\centering
     \IfFileExists{figs/#1}{\includegraphics[width=#2]{figs/#1}}%
       {\fbox{\parbox{0.85\textwidth}{\centering\TODO{chèn hình \detokenize{figs/#1}}}}}
@@ -41,16 +46,41 @@
 
 \lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
 
-\title{\textbf{Phát hiện review giả: so sánh mô hình tuyến tính, cây tăng cường và mô hình học sâu cho dữ liệu bảng}}
-\author{\TODO{Họ tên} \\ \TODO{MSSV}, \TODO{lớp} \\ Giảng viên hướng dẫn: \TODO{tên thầy/cô}}
-\date{16/12/2026}
-
 \begin{document}
-\maketitle
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[line width=1.6pt] ([xshift=2.0cm,yshift=-2.0cm]current page.north west) rectangle ([xshift=-1.8cm,yshift=2.0cm]current page.south east);
+\draw[line width=0.5pt] ([xshift=2.15cm,yshift=-2.15cm]current page.north west) rectangle ([xshift=-1.95cm,yshift=2.15cm]current page.south east);
+\end{tikzpicture}\par
+\centering
+\vspace*{0.6cm}
+{\large ĐẠI HỌC BÁCH KHOA HÀ NỘI\par}
+{\large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG\par}
+\vspace{1.0cm}
+\includegraphics[width=2.6cm]{figs/logo_hust.jpg}\par
+\vspace{1.4cm}
+{\LARGE\bfseries BÁO CÁO PROJECT 1\par}
+\vspace{1.6cm}
+{\LARGE\bfseries PHÁT HIỆN REVIEW GIẢ\par}
+\vspace{0.2cm}
+{\Large\bfseries So sánh mô hình tuyến tính, cây tăng cường\\ và mô hình học sâu cho dữ liệu bảng\par}
+\vspace{1.8cm}
+{\large
+\begin{tabular}{@{}l@{\hspace{0.6cm}}l@{}}
+Sinh viên: & Thái Doãn Minh \\
+MSSV: & 202416564 \\
+Lớp: & Kỹ thuật Máy tính 04 \\
+Giảng viên hướng dẫn: & Trần Đức Thắng \\
+\end{tabular}\par}
+\vfill
+{\large Hà Nội, 12/2026\par}
+\vspace*{0.8cm}
+\end{titlepage}
+\pagenumbering{roman}
 
 \begin{abstract}
 Review giả làm sai lệch quyết định của người mua và gây thiệt hại cho người bán trung thực. Báo cáo này xây dựng và so sánh một chuỗi mô hình phát hiện review giả trên hai bộ dữ liệu công khai: một bộ tiếng Anh gồm review do người viết và review do GPT-2 sinh ra, và một bộ tiếng Việt về review spam trên sàn thương mại điện tử (ViSpamReviews).
-Em so sánh ba nhóm mô hình trên cùng một cách chia dữ liệu: (i) TF-IDF với Logistic Regression, Linear SVM và Naive Bayes; (ii) XGBoost; (iii) các mô hình cho dữ liệu dạng bảng TabM và TabPFN, với văn bản được đưa về bảng số bằng TF-IDF nén SVD và các đặc trưng thủ công.
+Tôi so sánh ba nhóm mô hình trên cùng một cách chia dữ liệu: (i) TF-IDF với Logistic Regression, Linear SVM và Naive Bayes; (ii) XGBoost; (iii) các mô hình cho dữ liệu dạng bảng TabM và TabPFN, với văn bản được đưa về bảng số bằng TF-IDF nén SVD và các đặc trưng thủ công.
 Các mô hình được đánh giá bằng F1 của lớp giả, ROC-AUC, PR-AUC và MCC, cùng với thời gian huấn luyện, độ trễ dự đoán, kích thước mô hình và cách thời gian tăng theo số mẫu.
 Trên bộ tiếng Anh, Linear SVM trên TF-IDF (F1 $0{,}945$) và TabM trên đặc trưng dày (F1 $0{,}947$) gần như ngang nhau, chênh lệch nằm trong độ lệch chuẩn giữa các seed, nhưng TabM tốn thời gian huấn luyện lớn hơn nhiều (khoảng 86 giây so với 4,6 giây). Trên bộ tiếng Việt, các mô hình phi tuyến trên đặc trưng dày hơn rõ rệt nhóm TF-IDF tuyến tính: F1 của lớp spam tăng từ $0{,}681$ (Logistic Regression) lên $0{,}762$ (XGBoost) và $0{,}771$ (TabM). TabPFN-3.5, chạy với một seed và $5\,000$ mẫu train, đạt F1 $0{,}935$ và $0{,}754$ ở hai bộ dữ liệu, nhưng mất khoảng 24 giây cho mỗi review dự đoán riêng lẻ (cấu hình mặc định) vì phải xử lý lại toàn bộ ngữ cảnh train.
 Mã nguồn và ứng dụng demo được cung cấp kèm theo.
@@ -62,10 +92,10 @@ Mã nguồn và ứng dụng demo được cung cấp kèm theo.
 % -----------------------------------------------------------------------------
 \section{Giới thiệu}
 \subsection{Bài toán và động lực}
-Phần lớn người mua hàng trực tuyến đọc đánh giá của người khác trước khi quyết định. Review giả, gồm review do người được trả tiền viết, review spam, và ngày càng nhiều review do mô hình ngôn ngữ sinh ra, làm sai lệch tín hiệu này \citep{mohawesh2021survey}. Bài toán của em là phân loại nhị phân: cho nội dung một review, dự đoán review đó là thật hay giả (hoặc spam).
+Phần lớn người mua hàng trực tuyến đọc đánh giá của người khác trước khi quyết định. Review giả, gồm review do người được trả tiền viết, review spam, và ngày càng nhiều review do mô hình ngôn ngữ sinh ra, làm sai lệch tín hiệu này \citep{mohawesh2021survey}. Bài toán của tôi là phân loại nhị phân: cho nội dung một review, dự đoán review đó là thật hay giả (hoặc spam).
 
 \subsection{Mục tiêu và phạm vi}
-Đề tài yêu cầu một ứng dụng web, so sánh nhiều mô hình, các hệ số đánh giá và phân tích độ phức tạp thuật toán / thời gian tính toán. Em:
+Đề tài yêu cầu một ứng dụng web, so sánh nhiều mô hình, các hệ số đánh giá và phân tích độ phức tạp thuật toán / thời gian tính toán. Tôi:
 \begin{itemize}[nosep]
   \item xây dựng quy trình đánh giá lặp lại được (chia tập, 3 seed, không rò rỉ dữ liệu);
   \item so sánh các mô hình trên hai bộ dữ liệu, một tiếng Anh và một tiếng Việt;
@@ -83,8 +113,8 @@ Phạm vi: dữ liệu chỉ có nội dung review (và một vài cột phụ n
 
 % -----------------------------------------------------------------------------
 \section{Các nghiên cứu liên quan}
-\paragraph{Phát hiện review giả.} \citet{mohawesh2021survey} khảo sát các hướng tiếp cận: đặc trưng ngôn ngữ, đặc trưng hành vi và học sâu. \citet{ott2011finding} xây dựng bộ dữ liệu review giả viết thuê và cho thấy bộ phân loại n-gram đã khá hiệu quả. \citet{kennedy2019fact} xem xét review giả do máy sinh trong các miền khác nhau. \citet{salminen2022creating} tạo bộ review giả bằng GPT-2 và so sánh người đọc với bộ phát hiện; đây là bộ tiếng Anh em dùng.
-\paragraph{Tiếng Việt.} Bộ ViSpamReviews \citep{dinh2022vispam} gồm bình luận spam trên sàn thương mại điện tử; tác giả báo cáo PhoBERT \citep{nguyen2020phobert} đạt macro-F1 $86{,}89\%$ cho bài toán nhị phân. Em dùng con số này chỉ để tham chiếu, vì cách chia dữ liệu của em khác.
+\paragraph{Phát hiện review giả.} \citet{mohawesh2021survey} khảo sát các hướng tiếp cận: đặc trưng ngôn ngữ, đặc trưng hành vi và học sâu. \citet{ott2011finding} xây dựng bộ dữ liệu review giả viết thuê và cho thấy bộ phân loại n-gram đã khá hiệu quả. \citet{kennedy2019fact} xem xét review giả do máy sinh trong các miền khác nhau. \citet{salminen2022creating} tạo bộ review giả bằng GPT-2 và so sánh người đọc với bộ phát hiện; đây là bộ tiếng Anh tôi dùng.
+\paragraph{Tiếng Việt.} Bộ ViSpamReviews \citep{dinh2022vispam} gồm bình luận spam trên sàn thương mại điện tử; tác giả báo cáo PhoBERT \citep{nguyen2020phobert} đạt macro-F1 $86{,}89\%$ cho bài toán nhị phân. Tôi dùng con số này chỉ để tham chiếu, vì cách chia dữ liệu của tôi khác.
 \paragraph{Mô hình cho dữ liệu dạng bảng.} XGBoost \citep{chen2016xgboost} là cây tăng cường gradient. TabM \citep{gorishniy2025tabm} là mạng nơ-ron mô phỏng một tập hợp nhiều MLP bằng cách chia sẻ phần lớn tham số (parameter-efficient ensembling). TabPFN \citep{hollmann2025tabpfn} là mô hình nền được tiền huấn luyện trên dữ liệu bảng tổng hợp, dự đoán bằng học trong ngữ cảnh mà không huấn luyện lại bằng gradient trên từng bộ dữ liệu; các phiên bản mới hơn mở rộng số mẫu và số cột tối đa \citep{priorlabs2025tabpfn25,priorlabs2026tabpfn35}. Một hướng nghiên cứu gần đây bổ sung bộ mã hóa văn bản cho TabPFN \citep{tabpfntext2026}.
 Các mô hình ngôn ngữ tinh chỉnh (BERT, PhoBERT) và các phương pháp dùng đồ thị hay hành vi người dùng nằm ngoài phạm vi báo cáo này, vốn tập trung vào các mô hình cho dữ liệu dạng bảng theo hướng dẫn của giảng viên; PhoBERT chỉ xuất hiện như con số tham chiếu.
 
@@ -119,26 +149,26 @@ Mỗi review được biểu diễn bằng vector TF-IDF trên unigram và bigra
 Logistic Regression, Linear SVM và Multinomial Naive Bayes trên TF-IDF. Hai mô hình đầu dùng trọng số lớp cân bằng (\texttt{class\_weight=balanced}); Naive Bayes không dùng trọng số lớp.
 
 \subsection{Cầu nối từ văn bản sang bảng số}
-XGBoost, TabM và TabPFN nhận đầu vào là bảng số. Với văn bản, em tạo \emph{đặc trưng dày} gồm ba phần ghép lại:
+XGBoost, TabM và TabPFN nhận đầu vào là bảng số. Với văn bản, tôi tạo \emph{đặc trưng dày} gồm ba phần ghép lại:
 \begin{enumerate}[nosep]
   \item \textbf{TF-IDF nén bằng SVD:} 256 chiều đầu của TruncatedSVD trên TF-IDF (unigram+bigram, tối đa $5\times10^4$ cột).
   \item \textbf{14 đặc trưng thủ công:} log số ký tự, log số từ, độ dài từ trung bình, tỉ lệ chữ hoa, tỉ lệ chữ số, tỉ lệ dấu câu, số dấu \texttt{!} và \texttt{?}, có đường dẫn hay không, tỉ lệ từ khác nhau, độ dài đoạn ký tự lặp dài nhất, số câu, tỉ lệ ký tự ngoài ASCII, số ký tự giống emoji.
   \item \textbf{Cột phụ} (chỉ ở thí nghiệm bổ sung): rating (số) và category (one-hot).
 \end{enumerate}
-Ngoài ra, TabPFN-3.5 có thể nhận trực tiếp cột văn bản gốc; theo mã nguồn gói \texttt{tabpfn} bản em dùng, văn bản khi đó được tự biến thành TF-IDF ký tự rồi nén SVD bên trong mô hình. Biến thể này có trong mã nguồn nhưng chưa được chạy vì giới hạn thời gian, nên báo cáo chỉ dùng cầu nối do em tự xây.
+Ngoài ra, TabPFN-3.5 có thể nhận trực tiếp cột văn bản gốc; theo mã nguồn gói \texttt{tabpfn} bản tôi dùng, văn bản khi đó được tự biến thành TF-IDF ký tự rồi nén SVD bên trong mô hình. Biến thể này có trong mã nguồn nhưng chưa được chạy vì giới hạn thời gian, nên báo cáo chỉ dùng cầu nối do tôi tự xây.
 
 \subsection{XGBoost}
-Cây tăng cường gradient \citep{chen2016xgboost} chạy trên đặc trưng dày. Em có thử XGBoost trên ma trận TF-IDF thưa ($2\times10^4$ cột), nhưng với một seed trên CPU của Colab thì chạy hơn 40 phút vẫn chưa xong, nên em dừng và loại cấu hình này khỏi so sánh.
+Cây tăng cường gradient \citep{chen2016xgboost} chạy trên đặc trưng dày. Tôi có thử XGBoost trên ma trận TF-IDF thưa ($2\times10^4$ cột), nhưng với một seed trên CPU của Colab thì chạy hơn 40 phút vẫn chưa xong, nên tôi dừng và loại cấu hình này khỏi so sánh.
 
 \subsection{TabM}
 TabM \citep{gorishniy2025tabm} đưa $k$ dự đoán từ một MLP có tham số chia sẻ phần lớn giữa các nhánh; khi dự đoán lấy trung bình $k$ xác suất. Đầu vào là đặc trưng dày, đã đưa về phân phối chuẩn bằng QuantileTransformer fit trên train.
 
 \subsection{TabPFN}
-TabPFN \citep{hollmann2025tabpfn} nhận tập train làm ngữ cảnh và dự đoán cho tập test trong một lần chạy xuôi, không huấn luyện bằng gradient. Em chạy TabPFN-3.5 (bản chạy cục bộ) trên đặc trưng dày. Do chi phí dự đoán tăng theo kích thước ngữ cảnh, tập train đưa vào TabPFN được lấy mẫu phân tầng còn $5\,000$ review ở thí nghiệm chính (các mô hình khác dùng toàn bộ tập train) và tối đa $10\,000$ ở thí nghiệm đo thời gian theo số mẫu. Trọng số TabPFN do Prior Labs phát hành theo giấy phép phi thương mại và phải chấp nhận giấy phép trước khi tải; em dùng cho mục đích học tập.
+TabPFN \citep{hollmann2025tabpfn} nhận tập train làm ngữ cảnh và dự đoán cho tập test trong một lần chạy xuôi, không huấn luyện bằng gradient. Tôi chạy TabPFN-3.5 (bản chạy cục bộ) trên đặc trưng dày. Do chi phí dự đoán tăng theo kích thước ngữ cảnh, tập train đưa vào TabPFN được lấy mẫu phân tầng còn $5\,000$ review ở thí nghiệm chính (các mô hình khác dùng toàn bộ tập train) và tối đa $10\,000$ ở thí nghiệm đo thời gian theo số mẫu. Trọng số TabPFN do Prior Labs phát hành theo giấy phép phi thương mại và phải chấp nhận giấy phép trước khi tải; tôi dùng cho mục đích học tập.
 
 \subsection{Độ phức tạp tính toán}
 Ký hiệu: $n$ số mẫu train, $\mathrm{nnz}$ số phần tử khác 0 của ma trận đặc trưng, $T$ số vòng lặp tối ưu, $K$ số cây, $D$ độ sâu cây, $k$ số nhánh của TabM, $E$ số epoch.
-\begin{table}[htbp]\centering\caption{Độ phức tạp lý thuyết (xấp xỉ) và điều em đo thực nghiệm.}\label{tab:complexity}
+\begin{table}[htbp]\centering\caption{Độ phức tạp lý thuyết (xấp xỉ) và điều tôi đo thực nghiệm.}\label{tab:complexity}
 \begin{tabularx}{\textwidth}{lXX}
 \toprule
 Mô hình & Huấn luyện & Dự đoán 1 review \\
@@ -152,7 +182,7 @@ TabPFN & không huấn luyện bằng gradient trên từng bộ dữ liệu; ``
 \bottomrule
 \end{tabularx}
 \end{table}
-Công thức chỉ cho biết xu hướng, nên em đo thực nghiệm. Với phần 1, em huấn luyện trên $10\%$, $25\%$, $50\%$, $75\%$ và $100\%$ tập train; với phần 2, trên $n\in\{10^3, 2{,}5\cdot10^3, 5\cdot10^3, 10^4\}$ và toàn bộ tập train (với TabPFN chỉ đến $10^4$). Từ đó ước lượng độ dốc log--log của thời gian theo $n$ (độ dốc $\approx 1$ nghĩa là tăng tuyến tính). Công thức attention của TabPFN nêu trên là của phiên bản gốc; kiến trúc các phiên bản sau có thay đổi, nên em chỉ dùng nó để giải thích xu hướng đo được.
+Công thức chỉ cho biết xu hướng, nên tôi đo thực nghiệm. Với phần 1, tôi huấn luyện trên $10\%$, $25\%$, $50\%$, $75\%$ và $100\%$ tập train; với phần 2, trên $n\in\{10^3, 2{,}5\cdot10^3, 5\cdot10^3, 10^4\}$ và toàn bộ tập train (với TabPFN chỉ đến $10^4$). Từ đó ước lượng độ dốc log--log của thời gian theo $n$ (độ dốc $\approx 1$ nghĩa là tăng tuyến tính). Công thức attention của TabPFN nêu trên là của phiên bản gốc; kiến trúc các phiên bản sau có thay đổi, nên tôi chỉ dùng nó để giải thích xu hướng đo được.
 
 % -----------------------------------------------------------------------------
 \section{Thiết lập thực nghiệm}
@@ -166,7 +196,7 @@ F_1=\frac{2\,\mathrm{Precision}\cdot\mathrm{Recall}}{\mathrm{Precision}+\mathrm{
 \begin{equation}
 \mathrm{MCC}=\frac{TP\cdot TN-FP\cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}.
 \end{equation}
-ROC-AUC là diện tích dưới đường ROC; PR-AUC là diện tích dưới đường precision--recall (nhạy hơn khi lớp giả hiếm, như ở bộ tiếng Việt với $26{,}4\%$ spam). Em chọn F1 của lớp giả làm chỉ số chính vì accuracy che giấu việc bỏ sót lớp hiếm.
+ROC-AUC là diện tích dưới đường ROC; PR-AUC là diện tích dưới đường precision--recall (nhạy hơn khi lớp giả hiếm, như ở bộ tiếng Việt với $26{,}4\%$ spam). Tôi chọn F1 của lớp giả làm chỉ số chính vì accuracy che giấu việc bỏ sót lớp hiếm.
 
 \subsection{Chi phí tính toán}
 Thời gian huấn luyện gồm cả bước tạo đặc trưng (TF-IDF, SVD, đặc trưng thủ công) và bước fit bộ phân loại. Độ trễ dự đoán đo theo hai cách: trung bình trên cả tập test (ms/review, ``Batch'' trong bảng) và từng review một (trung bình trên 200 review, hoặc 3 review với TabPFN), mỗi lần gồm cả tạo đặc trưng. Kích thước mô hình là kích thước file \texttt{joblib} sau khi lưu, gồm cả bộ tạo đặc trưng (không tính trọng số TabPFN do hãng cung cấp).
@@ -185,7 +215,7 @@ TabPFN & TabPFN-3.5 với cấu hình mặc định, \texttt{balance\_probabilit
 \bottomrule
 \end{tabularx}
 \end{table}
-Toàn bộ thực nghiệm chạy trên Google Colab (gói miễn phí). Bộ phân loại tuyến tính, Naive Bayes và XGBoost chạy bằng CPU; TabM và TabPFN dùng GPU do Colab cấp \TODO{ghi tên GPU từ kết quả ô \texttt{nvidia-smi} ở ô A1, ví dụ T4 hay L4}. Vì Colab dùng chung tài nguyên, các phép đo thời gian có sai số giữa các lần chạy và chỉ nên đọc theo bậc độ lớn.
+Toàn bộ thực nghiệm chạy trên Google Colab (gói miễn phí). Bộ phân loại tuyến tính, Naive Bayes và XGBoost chạy bằng CPU; TabM và TabPFN dùng GPU Tesla T4 do Colab cấp. Vì Colab dùng chung tài nguyên, các phép đo thời gian có sai số giữa các lần chạy và chỉ nên đọc theo bậc độ lớn.
 
 % -----------------------------------------------------------------------------
 \section{Kết quả}
@@ -199,9 +229,9 @@ Toàn bộ thực nghiệm chạy trên Google Colab (gói miễn phí). Bộ ph
 \figopt{gpt2_all_models.png}{\textwidth}{F1 và chi phí dự đoán của các mô hình, bộ tiếng Anh.}{fig:all-en}
 \figopt{vi_all_models.png}{\textwidth}{F1 và chi phí dự đoán của các mô hình, bộ tiếng Việt.}{fig:all-vi}
 
-\paragraph{Bộ tiếng Anh (GPT-2).} Hai mô hình dẫn đầu là TabM trên đặc trưng dày (F1 $0{,}947\pm0{,}002$, ROC-AUC $0{,}990$) và Linear SVM trên TF-IDF ($0{,}945\pm0{,}003$, $0{,}988$). Chênh lệch $0{,}002$ nhỏ hơn độ lệch chuẩn giữa các seed, nên em coi hai mô hình là ngang nhau. XGBoost trên đặc trưng dày thấp hơn một chút ($0{,}937\pm0{,}002$). Logistic Regression đạt $0{,}926$ trên TF-IDF nhưng chỉ $0{,}920$ trên đặc trưng dày, tức biểu diễn nén làm mất một phần thông tin đối với mô hình tuyến tính; các mô hình phi tuyến bù lại phần đó ($+0{,}017$ cho XGBoost, $+0{,}027$ cho TabM so với Logistic Regression dày). Naive Bayes đạt $0{,}902$ với recall cao ($0{,}959$) nhưng precision thấp hơn ($0{,}852$). TabPFN-3.5 (một seed, $5\,000$ mẫu train, khoảng $18\%$ tập train) đạt $0{,}935$, gần XGBoost; vì chỉ có một seed nên em không kết luận hơn kém giữa TabPFN và XGBoost.
+\paragraph{Bộ tiếng Anh (GPT-2).} Hai mô hình dẫn đầu là TabM trên đặc trưng dày (F1 $0{,}947\pm0{,}002$, ROC-AUC $0{,}990$) và Linear SVM trên TF-IDF ($0{,}945\pm0{,}003$, $0{,}988$). Chênh lệch $0{,}002$ nhỏ hơn độ lệch chuẩn giữa các seed, nên tôi coi hai mô hình là ngang nhau. XGBoost trên đặc trưng dày thấp hơn một chút ($0{,}937\pm0{,}002$). Logistic Regression đạt $0{,}926$ trên TF-IDF nhưng chỉ $0{,}920$ trên đặc trưng dày, tức biểu diễn nén làm mất một phần thông tin đối với mô hình tuyến tính; các mô hình phi tuyến bù lại phần đó ($+0{,}017$ cho XGBoost, $+0{,}027$ cho TabM so với Logistic Regression dày). Naive Bayes đạt $0{,}902$ với recall cao ($0{,}959$) nhưng precision thấp hơn ($0{,}852$). TabPFN-3.5 (một seed, $5\,000$ mẫu train, khoảng $18\%$ tập train) đạt $0{,}935$, gần XGBoost; vì chỉ có một seed nên tôi không kết luận hơn kém giữa TabPFN và XGBoost.
 
-\paragraph{Bộ tiếng Việt (ViSpamReviews).} Bài toán khó hơn rõ rệt và thứ tự đảo ngược: các mô hình trên đặc trưng dày đều vượt các mô hình tuyến tính trên TF-IDF. F1 của lớp spam là $0{,}771\pm0{,}013$ cho TabM, $0{,}762\pm0{,}009$ cho XGBoost và $0{,}754$ cho TabPFN-3.5 (một seed), so với $0{,}681\pm0{,}004$ của Logistic Regression và $0{,}675\pm0{,}005$ của Linear SVM trên TF-IDF; MCC tăng từ $0{,}559$ lên $0{,}692$ (XGBoost) và $0{,}689$ (TabM). Khoảng cách $0{,}08$--$0{,}09$ F1 lớn hơn nhiều độ lệch chuẩn giữa các seed, trong khi chênh lệch giữa TabM, XGBoost và TabPFN (dưới $0{,}02$) nằm trong khoảng nhiễu. Ngay cả Logistic Regression cũng tốt hơn khi dùng đặc trưng dày ($0{,}718$ so với $0{,}681$), nên một phần lợi ích đến từ biểu diễn và một phần từ tính phi tuyến (XGBoost và TabM cao hơn Logistic Regression dày khoảng $0{,}04$--$0{,}05$). Em chưa tách riêng tác dụng của 14 đặc trưng thủ công so với phần SVD, nên chưa thể nói thành phần nào đóng góp nhiều hơn. Naive Bayes chỉ đạt $0{,}200$ vì precision $0{,}902$ nhưng recall $0{,}112$: mô hình chỉ gắn nhãn spam khi rất chắc chắn và, do không dùng trọng số lớp, bỏ sót phần lớn spam trên dữ liệu lệch lớp. Về macro-F1, TabM và XGBoost đạt $0{,}844$ và $0{,}843$, Logistic Regression và Linear SVM trên TF-IDF đạt $0{,}778$, so với $0{,}869$ của PhoBERT trong bài gốc; so sánh này chỉ mang tính tham khảo do khác cách chia dữ liệu.
+\paragraph{Bộ tiếng Việt (ViSpamReviews).} Bài toán khó hơn rõ rệt và thứ tự đảo ngược: các mô hình trên đặc trưng dày đều vượt các mô hình tuyến tính trên TF-IDF. F1 của lớp spam là $0{,}771\pm0{,}013$ cho TabM, $0{,}762\pm0{,}009$ cho XGBoost và $0{,}754$ cho TabPFN-3.5 (một seed), so với $0{,}681\pm0{,}004$ của Logistic Regression và $0{,}675\pm0{,}005$ của Linear SVM trên TF-IDF; MCC tăng từ $0{,}559$ lên $0{,}692$ (XGBoost) và $0{,}689$ (TabM). Khoảng cách $0{,}08$--$0{,}09$ F1 lớn hơn nhiều độ lệch chuẩn giữa các seed, trong khi chênh lệch giữa TabM, XGBoost và TabPFN (dưới $0{,}02$) nằm trong khoảng nhiễu. Ngay cả Logistic Regression cũng tốt hơn khi dùng đặc trưng dày ($0{,}718$ so với $0{,}681$), nên một phần lợi ích đến từ biểu diễn và một phần từ tính phi tuyến (XGBoost và TabM cao hơn Logistic Regression dày khoảng $0{,}04$--$0{,}05$). Tôi chưa tách riêng tác dụng của 14 đặc trưng thủ công so với phần SVD, nên chưa thể nói thành phần nào đóng góp nhiều hơn. Naive Bayes chỉ đạt $0{,}200$ vì precision $0{,}902$ nhưng recall $0{,}112$: mô hình chỉ gắn nhãn spam khi rất chắc chắn và, do không dùng trọng số lớp, bỏ sót phần lớn spam trên dữ liệu lệch lớp. Về macro-F1, TabM và XGBoost đạt $0{,}844$ và $0{,}843$, Logistic Regression và Linear SVM trên TF-IDF đạt $0{,}778$, so với $0{,}869$ của PhoBERT trong bài gốc; so sánh này chỉ mang tính tham khảo do khác cách chia dữ liệu.
 
 \subsection{Chi phí tính toán}
 \figopt{gpt2_scaling.png}{0.8\textwidth}{Thời gian huấn luyện theo số mẫu train, TF-IDF + mô hình tuyến tính, bộ tiếng Anh.}{fig:scale1-en}
@@ -209,9 +239,9 @@ Toàn bộ thực nghiệm chạy trên Google Colab (gói miễn phí). Bộ ph
 \figopt{gpt2_pfn_tab_scaling.png}{0.95\textwidth}{Như trên, cho TabPFN.}{fig:scale-pfn}
 \figopt{vi_scaling.png}{0.8\textwidth}{Thời gian huấn luyện theo số mẫu train, TF-IDF + mô hình tuyến tính, bộ tiếng Việt.}{fig:scale1-vi}
 \figopt{vi_tab_scaling.png}{0.95\textwidth}{Thời gian huấn luyện và dự đoán theo số mẫu train, XGBoost / TabM, bộ tiếng Việt.}{fig:scale2-vi}
-\paragraph{Thời gian huấn luyện.} Nhóm TF-IDF và mô hình tuyến tính rẻ nhất: 4,6 giây (Linear SVM) đến 6,7 giây (Logistic Regression) trên bộ GPT-2, trong đó phần lớn là fit TF-IDF (4,3 giây). Với đặc trưng dày, riêng việc tạo đặc trưng (TF-IDF, SVD, đặc trưng thủ công) đã mất khoảng 18 giây; sau đó XGBoost fit thêm khoảng 36 giây và TabM khoảng 68 giây, nên tổng là 54,5 và 86,1 giây. Thời gian fit của TabM dao động giữa các seed (từ 46 đến 102 giây) vì dừng sớm theo validation. TabPFN không huấn luyện trên từng bộ dữ liệu: bước fit mất 2,2 giây trên bộ tiếng Việt và 17,8 giây trên bộ GPT-2; con số sau nhiều khả năng gồm thời gian nạp trọng số lần đầu (em chưa kiểm tra riêng), vì ở thí nghiệm theo số mẫu cùng mô hình fit chỉ mất 1--2 giây.
+\paragraph{Thời gian huấn luyện.} Nhóm TF-IDF và mô hình tuyến tính rẻ nhất: 4,6 giây (Linear SVM) đến 6,7 giây (Logistic Regression) trên bộ GPT-2, trong đó phần lớn là fit TF-IDF (4,3 giây). Với đặc trưng dày, riêng việc tạo đặc trưng (TF-IDF, SVD, đặc trưng thủ công) đã mất khoảng 18 giây; sau đó XGBoost fit thêm khoảng 36 giây và TabM khoảng 68 giây, nên tổng là 54,5 và 86,1 giây. Thời gian fit của TabM dao động giữa các seed (từ 46 đến 102 giây) vì dừng sớm theo validation. TabPFN không huấn luyện trên từng bộ dữ liệu: bước fit mất 2,2 giây trên bộ tiếng Việt và 17,8 giây trên bộ GPT-2; con số sau nhiều khả năng gồm thời gian nạp trọng số lần đầu (tôi chưa kiểm tra riêng), vì ở thí nghiệm theo số mẫu cùng mô hình fit chỉ mất 1--2 giây.
 
-\paragraph{Thời gian theo số mẫu train.} Độ dốc log--log (bộ tiếng Anh / bộ tiếng Việt), phần 1: Logistic Regression $0{,}65 / 0{,}30$; Linear SVM $0{,}78 / 0{,}94$; Naive Bayes $0{,}23 / 0{,}36$. Linear SVM tiến gần tuyến tính theo $n$, phù hợp với $O(T\cdot\mathrm{nnz})$; Logistic Regression và Naive Bayes tăng chậm hơn tuyến tính trong khoảng đo, và em chưa kiểm tra nguyên nhân (có thể số vòng lặp tối ưu thay đổi theo $n$). Các thời gian này rất nhỏ (từ vài mili giây đến dưới 2 giây) nên độ dốc dao động đáng kể giữa các lần chạy: ở hai lần chạy trước, độ dốc của Linear SVM trên bộ GPT-2 là $1{,}06$ và $0{,}76$. Vì vậy em chỉ dùng độ dốc để nhận xét xu hướng, không để so sánh chính xác. Với phần 2, thời gian fit của XGBoost và TabM tăng dưới tuyến tính: độ dốc $0{,}67$ và $0{,}69$ ở bộ GPT-2, $0{,}60$ và $0{,}55$ ở bộ tiếng Việt (có thể do dừng sớm làm số cây hay số epoch thay đổi theo $n$, và do chi phí cố định). Thời gian dự đoán mỗi review của riêng bộ phân loại gần như không đổi theo $n$: khoảng $1{,}0$--$1{,}4$ ms với TabM và $0{,}004$--$0{,}012$ ms với XGBoost. Ngược lại, với TabPFN thời gian dự đoán mỗi review tăng từ $7{,}4$ ms ($n=10^3$) lên $51$ ms ($n=10^4$), độ dốc $0{,}84$, trong khi thời gian fit gần như không đổi (Hình~\ref{fig:scale-pfn}).
+\paragraph{Thời gian theo số mẫu train.} Độ dốc log--log (bộ tiếng Anh / bộ tiếng Việt), phần 1: Logistic Regression $0{,}65 / 0{,}30$; Linear SVM $0{,}78 / 0{,}94$; Naive Bayes $0{,}23 / 0{,}36$. Linear SVM tiến gần tuyến tính theo $n$, phù hợp với $O(T\cdot\mathrm{nnz})$; Logistic Regression và Naive Bayes tăng chậm hơn tuyến tính trong khoảng đo, và tôi chưa kiểm tra nguyên nhân (có thể số vòng lặp tối ưu thay đổi theo $n$). Các thời gian này rất nhỏ (từ vài mili giây đến dưới 2 giây) nên độ dốc dao động đáng kể giữa các lần chạy: ở hai lần chạy trước, độ dốc của Linear SVM trên bộ GPT-2 là $1{,}06$ và $0{,}76$. Vì vậy tôi chỉ dùng độ dốc để nhận xét xu hướng, không để so sánh chính xác. Với phần 2, thời gian fit của XGBoost và TabM tăng dưới tuyến tính: độ dốc $0{,}67$ và $0{,}69$ ở bộ GPT-2, $0{,}60$ và $0{,}55$ ở bộ tiếng Việt (có thể do dừng sớm làm số cây hay số epoch thay đổi theo $n$, và do chi phí cố định). Thời gian dự đoán mỗi review của riêng bộ phân loại gần như không đổi theo $n$: khoảng $1{,}0$--$1{,}4$ ms với TabM và $0{,}004$--$0{,}012$ ms với XGBoost. Ngược lại, với TabPFN thời gian dự đoán mỗi review tăng từ $7{,}4$ ms ($n=10^3$) lên $51$ ms ($n=10^4$), độ dốc $0{,}84$, trong khi thời gian fit gần như không đổi (Hình~\ref{fig:scale-pfn}).
 \begin{table}[htbp]\centering\caption{Độ trễ dự đoán tách theo bước, bộ tiếng Anh (ms/review, lô cả tập test). Cột ``1 review'' là độ trễ khi dự đoán từng review một, gồm cả tạo đặc trưng.}\label{tab:cost}
 \begin{tabular}{lcccr}
 \toprule
@@ -225,7 +255,7 @@ TabPFN-3.5 (dense) & $0{,}272$ & $30{,}224$ & $30{,}496$ & $24\,061$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-\paragraph{Độ trễ dự đoán.} Với các mô hình tuyến tính và Naive Bayes, chi phí gần như hoàn toàn là tạo vector TF-IDF; bộ phân loại không đáng kể. XGBoost cũng vậy: chỉ $0{,}012$ ms trong $0{,}287$ ms thuộc về cây, phần còn lại là tạo đặc trưng dày; vì thế một mô hình cây nhanh vẫn chậm hơn mô hình tuyến tính khoảng 3 lần ở chế độ lô. TabM chậm hơn do phải chạy $k=32$ nhánh (trên CPU khi dự đoán): $1{,}10$ ms/review ở chế độ lô và $9{,}7$ ms cho một review riêng lẻ. TabPFN chậm hơn các mô hình khác nhiều bậc độ lớn: $30{,}5$ ms/review ở chế độ lô (khoảng 320 lần Linear SVM) và khoảng 24 giây cho một review đơn lẻ (khoảng $2\times10^{4}$ lần Linear SVM; trung bình 3 lần đo). Nguyên nhân là TabPFN không có mô hình đã huấn luyện riêng cho bộ dữ liệu: mỗi lần gọi phải đưa cả $5\,000$ review train làm ngữ cảnh qua mạng cùng review cần dự đoán; chi phí này được chia cho cả lô khi dự đoán hàng loạt, nhưng dồn hết vào một review khi dự đoán riêng lẻ. Xu hướng tăng theo $n$ ở trên phù hợp với chi phí attention bậc hai theo số mẫu train của TabPFN gốc \citep{hollmann2023tabpfn}. Gói \texttt{tabpfn} có chế độ lưu bộ nhớ đệm của ngữ cảnh (\texttt{fit\_with\_cache}) có thể giảm độ trễ dự đoán đơn lẻ, nhưng em chưa thử, nên con số 24 giây là của cấu hình mặc định.
+\paragraph{Độ trễ dự đoán.} Với các mô hình tuyến tính và Naive Bayes, chi phí gần như hoàn toàn là tạo vector TF-IDF; bộ phân loại không đáng kể. XGBoost cũng vậy: chỉ $0{,}012$ ms trong $0{,}287$ ms thuộc về cây, phần còn lại là tạo đặc trưng dày; vì thế một mô hình cây nhanh vẫn chậm hơn mô hình tuyến tính khoảng 3 lần ở chế độ lô. TabM chậm hơn do phải chạy $k=32$ nhánh (trên CPU khi dự đoán): $1{,}10$ ms/review ở chế độ lô và $9{,}7$ ms cho một review riêng lẻ. TabPFN chậm hơn các mô hình khác nhiều bậc độ lớn: $30{,}5$ ms/review ở chế độ lô (khoảng 320 lần Linear SVM) và khoảng 24 giây cho một review đơn lẻ (khoảng $2\times10^{4}$ lần Linear SVM; trung bình 3 lần đo). Nguyên nhân là TabPFN không có mô hình đã huấn luyện riêng cho bộ dữ liệu: mỗi lần gọi phải đưa cả $5\,000$ review train làm ngữ cảnh qua mạng cùng review cần dự đoán; chi phí này được chia cho cả lô khi dự đoán hàng loạt, nhưng dồn hết vào một review khi dự đoán riêng lẻ. Xu hướng tăng theo $n$ ở trên phù hợp với chi phí attention bậc hai theo số mẫu train của TabPFN gốc \citep{hollmann2023tabpfn}. Gói \texttt{tabpfn} có chế độ lưu bộ nhớ đệm của ngữ cảnh (\texttt{fit\_with\_cache}) có thể giảm độ trễ dự đoán đơn lẻ, nhưng tôi chưa thử, nên con số 24 giây là của cấu hình mặc định.
 
 \paragraph{Kích thước mô hình.} Các mô hình tuyến tính nhỏ ($1{,}8$--$7{,}2$ MB). File mô hình dày lớn hơn một bậc ($40$--$59$ MB), chủ yếu do ma trận chiếu SVD (tối đa $5\times10^4$ cột $\times$ 256 chiều, float32, khoảng 51 MB ở bộ GPT-2) chứ không phải bộ phân loại: theo chênh lệch với Logistic Regression dày, cây XGBoost chiếm khoảng 2 MB và TabM khoảng 5 MB.
 
@@ -245,7 +275,7 @@ TabM & $0{,}947\pm0{,}002$ & $0{,}947\pm0{,}001$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-\paragraph{Cầu nối tự xây so với văn bản gốc trong TabPFN-3.5.} Chưa thực hiện: biến thể nhận văn bản gốc có trong mã nguồn (\texttt{--models tabpfn\_text}) nhưng em chưa chạy vì giới hạn thời gian, nên báo cáo không đánh giá được cầu nối tự xây so với xử lý văn bản có sẵn của TabPFN.
+\paragraph{Cầu nối tự xây so với văn bản gốc trong TabPFN-3.5.} Chưa thực hiện: biến thể nhận văn bản gốc có trong mã nguồn (\texttt{--models tabpfn\_text}) nhưng tôi chưa chạy vì giới hạn thời gian, nên báo cáo không đánh giá được cầu nối tự xây so với xử lý văn bản có sẵn của TabPFN.
 
 % -----------------------------------------------------------------------------
 \section{Hệ thống demo}
@@ -262,7 +292,7 @@ TabM & $0{,}947\pm0{,}002$ & $0{,}947\pm0{,}001$ \\
   \item XGBoost trên TF-IDF thưa, TabPFN-2.5 và biến thể nhận văn bản gốc không có trong kết quả (xem mục 4); chưa chạy thí nghiệm bỏ từng nhóm đặc trưng (SVD, đặc trưng thủ công), nên chưa giải thích được vì sao đặc trưng dày hơn TF-IDF ở bộ tiếng Việt.
   \item Phép đo thời gian chạy trên Colab dùng chung tài nguyên, độ dốc theo số mẫu dao động giữa các lần chạy; độ trễ của TabPFN đo ở cấu hình mặc định, không dùng bộ nhớ đệm ngữ cảnh.
   \item Chưa có mô hình ngôn ngữ tinh chỉnh (PhoBERT, BERT) trong cùng cách chia dữ liệu; so sánh với con số của bài gốc chỉ mang tính tham khảo.
-  \item Cầu nối văn bản sang bảng làm mất thông tin thứ tự từ; điều này có thể góp phần giải thích vì sao ở bộ tiếng Anh mô hình bảng không vượt Linear SVM trên TF-IDF đầy đủ, nhưng em chưa có thí nghiệm tách riêng để kiểm tra.
+  \item Cầu nối văn bản sang bảng làm mất thông tin thứ tự từ; điều này có thể góp phần giải thích vì sao ở bộ tiếng Anh mô hình bảng không vượt Linear SVM trên TF-IDF đầy đủ, nhưng tôi chưa có thí nghiệm tách riêng để kiểm tra.
 \end{itemize}
 
 \section{Kết luận}
@@ -293,5 +323,5 @@ python benchmark_tabular.py --data data/fake_reviews.csv --name gpt2_pfn --seeds
 python make_summary.py --name gpt2     # merge tables and plots
 python demo_gradio.py --share          # demo
 \end{lstlisting}
-\TODO{ghi đường dẫn kho mã (GitHub) nếu có}
+Mã nguồn: \url{https://github.com/sylv1aq/project-one-202416564}
 \end{document}
