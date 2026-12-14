@@ -1,0 +1,17 @@
+\begin{tabular}{lccccccrrr}
+\toprule
+Mô hình & F1 (giả) & Prec. & Recall & ROC-AUC & PR-AUC & Train (s) & Batch (ms) & 1 review (ms) & Size (MB) \\
+\midrule
+LogReg (TF-IDF)$^{3}$ & 0{,}681{\scriptsize$\pm$0{,}004} & 0{,}645 & 0{,}721 & 0{,}870 & 0{,}777 & 1{,}8 & 0{,}042 & 0{,}6 & 1{,}8 \\
+LinearSVM (TF-IDF)$^{3}$ & 0{,}675{\scriptsize$\pm$0{,}005} & 0{,}669 & 0{,}681 & 0{,}864 & 0{,}759 & 1{,}5 & 0{,}042 & 0{,}6 & 1{,}8 \\
+NaiveBayes (TF-IDF)$^{3}$ & 0{,}200{\scriptsize$\pm$0{,}001} & 0{,}902 & 0{,}112 & 0{,}852 & 0{,}723 & 1{,}3 & 0{,}042 & 1{,}0 & 2{,}7 \\
+\midrule
+XGBoost (dense)$^{3}$ & 0{,}762{\scriptsize$\pm$0{,}009} & 0{,}839 & 0{,}697 & 0{,}922 & 0{,}865 & 25{,}7 & 0{,}183 & 1{,}7 & 41{,}2 \\
+\midrule
+TabM (dense)$^{3}$ & \textbf{0{,}771{\scriptsize$\pm$0{,}013}} & 0{,}767 & 0{,}776 & \textbf{0{,}925} & 0{,}870 & 31{,}2 & 1{,}191 & 10{,}2 & 45{,}6 \\
+\midrule
+TabPFN-v3.5 (dense)$^{1}$ & 0{,}754 & 0{,}711 & 0{,}802 & 0{,}922 & 0{,}867 & 9{,}4 & 26{,}021 & 23\,953 & -- \\
+\midrule
+LogReg (dense)$^{3}$ & 0{,}718{\scriptsize$\pm$0{,}006} & 0{,}666 & 0{,}779 & 0{,}898 & 0{,}822 & 8{,}9 & 0{,}178 & 1{,}7 & 40{,}1 \\
+\bottomrule
+\end{tabular}
